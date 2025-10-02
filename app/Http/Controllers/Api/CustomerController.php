@@ -9,22 +9,16 @@ use App\Traits\ApiResponse;
 
 class CustomerController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     use ApiResponse;
 
     public function index(Request $request)
     {
         $perPage = $request->get('per_page', 10); // default 10
-        $customers = Customer::orderBy('created_at', 'desc')->paginate($perPage);
+        $customers = Customer::with('tickets')->orderBy('created_at', 'desc')->paginate($perPage);
 
         return $this->paginatedResponse($customers, 'Customer list retrieved successfully');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -36,18 +30,12 @@ class CustomerController extends Controller
         return $this->successResponse($customer, 'Customer created successfully', 201);
     }
 
-    /**
-     * Display the specified resource.
-     */
     public function show(string $id)
     {
-        $customer = Customer::findOrFail($id);
+        $customer = Customer::with('tickets')->findOrFail($id);
         return $this->successResponse($customer, 'Customer retrieved successfully');
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, string $id)
     {
         $customer = Customer::findOrFail($id);
@@ -61,9 +49,6 @@ class CustomerController extends Controller
         return $this->successResponse($customer, 'Customer updated successfully');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(string $id)
     {
         $customer = Customer::findOrFail($id);

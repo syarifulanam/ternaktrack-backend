@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\CustomerController;
+use App\Http\Controllers\Api\TicketController;
 
 Route::get('/ping', function () {
     return response()->json(['message' => 'API is working!']);
@@ -12,3 +13,9 @@ Route::post('customers', [CustomerController::class, 'store']);
 Route::get('customers/{id}', [CustomerController::class, 'show']);
 Route::patch('customers/{id}', [CustomerController::class, 'update']);
 Route::delete('customers/{id}', [CustomerController::class, 'destroy']);
+
+Route::get('/tickets', [TicketController::class, 'index']);      
+Route::get('/tickets/{id}', [TicketController::class, 'show']); 
+Route::post('/tickets', [TicketController::class, 'store']);    
+Route::patch('/tickets/{id}', [TicketController::class, 'update']); 
+Route::delete('/tickets/{id}', [TicketController::class, 'destroy']); 
